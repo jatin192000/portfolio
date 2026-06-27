@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jatin Kumar Singh — Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, static export)
+- TypeScript
+- Tailwind CSS v4
+- next-themes (light/dark)
+- Framer Motion
+- shadcn-style UI primitives
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Static files are exported to the `out/` directory.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/` — routes and layout
+- `components/` — UI, layout, and page sections
+- `content/` — resume data (experience, projects, skills, education)
+- `lib/site.ts` — site metadata, links, and nav config
+- `public/` — static assets including resume PDF and CNAME
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (GitHub Pages)
 
-## Deploy on Vercel
+This site deploys automatically via GitHub Actions on push to `master` or `main`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### One-time setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to [github.com/jatin192000/portfolio](https://github.com/jatin192000/portfolio)
+2. In the repo, go to **Settings → Pages**
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**
+4. Under **Custom domain**, enter `jatins.tech` and save
+5. Enable **Enforce HTTPS** once DNS is verified
+
+### DNS for jatins.tech
+
+At your domain registrar, add:
+
+**Apex domain (`jatins.tech`)** — four A records:
+
+| Type | Name | Value |
+|------|------|-------|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+
+**Optional `www` subdomain** — CNAME record:
+
+| Type | Name | Value |
+|------|------|-------|
+| CNAME | www | jatin192000.github.io |
+
+The `public/CNAME` file in this repo tells GitHub Pages to serve the site at `jatins.tech`.
+
+Site URL in `lib/site.ts` is set to `https://jatins.tech`.
+
+## Blog (future)
+
+See `content/blog/README.md` for notes on adding MDX posts later.
+
+## Contact
+
+The contact section uses frontend-only links and a `mailto:` CTA — no backend API required.
